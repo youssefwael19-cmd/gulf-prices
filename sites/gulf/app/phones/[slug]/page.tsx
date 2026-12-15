@@ -137,7 +137,7 @@ export default async function PhonePage({ params }: { params: Promise<{ slug: st
             {phone.uae && phone.ksa && " · "}
             {phone.ksa && (
               <a href={phone.ksa.url} target="_blank" rel="nofollow noopener">
-                {phone.uae.shop} (السعودية)
+                {phone.ksa.shop} (السعودية)
               </a>
             )}
             <br />
