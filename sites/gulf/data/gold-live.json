@@ -1,0 +1,11 @@
+{
+  "usdPerOunce": 3701.17,
+  "aed": 3.6725,
+  "sar": 3.75,
+  "goldUpdatedAt": "2026-12-15T08:56:32Z",
+  "fxUpdatedAt": "Tue, 15 Dec 2026 00:02:31 +0000",
+  "sources": {
+    "gold": "api.gold-api.com",
+    "fx": "open.er-api.com"
+  }
+}
