@@ -73,6 +73,7 @@ export function productJsonLd(input: {
   currency: "AED" | "SAR";
   seller: string;
   url: string;
+  image: string;
   brand?: string;
 }) {
   return {
@@ -80,6 +81,7 @@ export function productJsonLd(input: {
     "@type": "Product",
     name: input.name,
     description: input.description,
+    image: [input.image],
     brand: input.brand ? { "@type": "Brand", name: input.brand } : undefined,
     offers: {
       "@type": "Offer",

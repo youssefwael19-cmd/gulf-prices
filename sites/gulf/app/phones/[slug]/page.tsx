@@ -7,6 +7,7 @@ import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { OfferLink } from "@/components/offer-link";
 import { phones, getPhone, formatPrice, formatCheckedDate } from "@/data/prices";
+import { productMedia } from "@/data/product-images";
 
 export function generateStaticParams() {
   return phones.map((p) => ({ slug: p.slug }));
@@ -81,6 +82,7 @@ export default async function PhonePage({ params }: { params: Promise<{ slug: st
         currency: p!.currency,
         seller: p!.shop,
         url: p!.url,
+        image: productMedia(p!.url).image,
         brand: phone.brand,
       })
     );
@@ -101,7 +103,7 @@ export default async function PhonePage({ params }: { params: Promise<{ slug: st
 
           {phone.uae ? (
             <div className="row">
-              <span>الإمارات — {phone.uae.shop}</span>
+              <span>الإمارات — {phone.uae.shop}{phone.uae.note ? ` (${phone.uae.note})` : ""}</span>
               <span className="amount">{formatPrice(phone.uae)}</span>
             </div>
           ) : (
@@ -113,7 +115,7 @@ export default async function PhonePage({ params }: { params: Promise<{ slug: st
 
           {phone.ksa ? (
             <div className="row">
-              <span>السعودية — {phone.ksa.shop}</span>
+              <span>السعودية — {phone.ksa.shop}{phone.ksa.note ? ` (${phone.ksa.note})` : ""}</span>
               <span className="amount">{formatPrice(phone.ksa)}</span>
             </div>
           ) : (
@@ -141,7 +143,7 @@ export default async function PhonePage({ params }: { params: Promise<{ slug: st
               </a>
             )}
             <br />
-            يوم الرصد: {formatCheckedDate("2026-12-13")} — قد يتغير السعر في المتجر.
+            يوم الرصد: {formatCheckedDate(phone.uae?.checkedAt ?? phone.ksa?.checkedAt ?? "2026-12-13")} — قد يتغير السعر في المتجر.
           </div>
         </div>
 

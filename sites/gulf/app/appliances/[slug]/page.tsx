@@ -7,6 +7,7 @@ import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { OfferLink } from "@/components/offer-link";
 import { applianceCategories, getAppliancePage, formatPrice, formatCheckedDate } from "@/data/prices";
+import { productMedia } from "@/data/product-images";
 import { COUNTRIES } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -73,6 +74,8 @@ export default async function AppliancePage({ params }: { params: Promise<{ slug
                   currency: price.currency,
                   seller: price.shop,
                   url: price.url,
+                  image: productMedia(price.url).image,
+                  brand: productMedia(price.url).brand,
                 }),
               ]
             : []),
